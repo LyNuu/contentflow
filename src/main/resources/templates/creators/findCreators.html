@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<section class="page-heading">
+  <div>
+    <span class="eyebrow" th:text="#{catalog}">Каталог</span>
+    <h1 th:text="#{findCreators}">Авторы и команды</h1>
+    <p th:text="#{findCreators.description}">Найдите автора по фамилии или откройте полный список.</p>
+  </div>
+  <a class="btn btn-primary" th:href="@{/creators/new}"><i class="fa fa-plus"></i><span th:text="#{addCreator}">Добавить автора</span></a>
+</section>
+<section class="surface search-surface">
+  <form th:object="${creator}" th:action="@{/creators}" method="get" class="search-form">
+    <div class="field-grow">
+      <label for="lastName" th:text="#{lastName}">Фамилия</label>
+      <input id="lastName" class="form-control form-control-lg" th:field="*{lastName}" th:placeholder="#{findCreators.placeholder}" placeholder="Например, Волков">
+      <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+    </div>
+    <button class="btn btn-primary btn-lg" type="submit"><i class="fa fa-search"></i><span th:text="#{findCreator}">Найти</span></button>
+  </form>
+</section>
+</body>
+</html>

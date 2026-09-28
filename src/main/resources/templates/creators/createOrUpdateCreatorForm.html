@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<section class="page-heading"><div><span class="eyebrow">Карточка</span><h1 th:text="${creator['new']} ? 'Новый автор' : 'Изменить автора'">Автор</h1><p>Укажите рабочие данные автора или команды.</p></div></section>
+<section class="surface form-surface">
+  <form th:object="${creator}" method="post">
+    <div class="form-grid two-columns">
+      <input th:replace="~{fragments/inputField :: input ('Имя', 'firstName', 'text')}">
+      <input th:replace="~{fragments/inputField :: input ('Фамилия', 'lastName', 'text')}">
+      <input th:replace="~{fragments/inputField :: input ('Название проекта или псевдоним', 'alias', 'text')}">
+      <input th:replace="~{fragments/inputField :: input ('Город', 'city', 'text')}">
+      <input th:replace="~{fragments/inputField :: input ('Telegram или телефон', 'contact', 'text')}">
+    </div>
+    <div class="form-actions"><a class="btn btn-ghost" th:href="@{/creators/find}">Отмена</a><button class="btn btn-primary" type="submit" th:text="${creator['new']} ? 'Создать автора' : 'Сохранить'">Сохранить</button></div>
+  </form>
+</section>
+</body>
+</html>

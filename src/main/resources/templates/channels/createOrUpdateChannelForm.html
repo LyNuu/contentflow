@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<section class="page-heading"><div><span class="eyebrow" th:text="${creator.alias}">Автор</span><h1 th:text="${channel['new']} ? 'Новый канал' : 'Изменить канал'">Канал</h1><p>Площадка может быть каналом, стримом, игровым сообществом или подкастом.</p></div></section>
+<section class="surface form-surface">
+<form th:object="${channel}" method="post">
+  <input type="hidden" th:field="*{id}">
+  <div class="form-grid two-columns">
+    <input th:replace="~{fragments/inputField :: input ('Название', 'name', 'text')}">
+    <input th:replace="~{fragments/inputField :: input ('Адрес или ник', 'handle', 'text')}">
+    <input th:replace="~{fragments/inputField :: input ('Дата запуска', 'launchDate', 'date')}">
+    <input th:replace="~{fragments/selectField :: select ('Площадка', 'platform', ${platforms})}">
+  </div>
+  <div class="form-actions"><a class="btn btn-ghost" th:href="@{/creators/{id}(id=${creator.id})}">Отмена</a><button class="btn btn-primary" type="submit" th:text="${channel['new']} ? 'Добавить канал' : 'Сохранить'">Сохранить</button></div>
+</form>
+</section>
+</body>
+</html>

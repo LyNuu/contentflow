@@ -1,0 +1,15 @@
+ContentFlow / «Контент в прод» - PostgreSQL profile
+
+The student repository intentionally does not contain a ready-made Compose solution.
+Create PostgreSQL yourself and start the application with the `postgres` profile.
+
+Required defaults:
+  database: contentflow
+  user: contentflow
+  port: 5432
+
+Example local launch:
+  Linux/macOS/WSL2: SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run
+  PowerShell:   $env:SPRING_PROFILES_ACTIVE = 'postgres'; .\mvnw.cmd spring-boot:run
+
+Connection settings are read from DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD.

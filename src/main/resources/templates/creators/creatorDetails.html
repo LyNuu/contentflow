@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<div th:if="${message}" class="toast-message success" th:text="${message}">Сохранено</div>
+<div th:if="${error}" class="toast-message error" th:text="${error}">Ошибка</div>
+<section class="profile-hero" th:object="${creator}">
+  <span class="avatar avatar-xl" th:text="*{#strings.substring(firstName,0,1) + #strings.substring(lastName,0,1)}">АВ</span>
+  <div class="profile-copy"><span class="eyebrow">Автор / команда</span><h1 th:text="*{firstName + ' ' + lastName}">Имя</h1><p class="profile-alias" th:text="*{alias}">Проект</p><div class="profile-facts"><span><i class="fa fa-map-marker"></i><span th:text="*{city}">Город</span></span><span><i class="fa fa-paper-plane"></i><span th:text="*{contact}">@contact</span></span></div></div>
+  <div class="profile-actions">
+    <a class="btn btn-ghost" th:href="@{__${creator.id}__/edit}"><i class="fa fa-pencil"></i><span th:text="#{action.edit}">Изменить</span></a>
+    <a class="btn btn-primary" th:href="@{__${creator.id}__/channels/new}"><i class="fa fa-plus"></i><span th:text="#{addNewChannel}">Добавить канал</span></a>
+  </div>
+</section>
+<section class="section-heading"><div><span class="eyebrow">Портфель</span><h2>Каналы и публикации</h2></div><span class="count-pill" th:text="${#lists.size(creator.channels)} + ' каналов'">0 каналов</span></section>
+<div class="empty-state" th:if="${#lists.isEmpty(creator.channels)}">
+  <i class="fa fa-rss"></i>
+  <h3 th:text="#{channels.empty.title}">Каналов пока нет</h3>
+  <p th:text="#{channels.empty.description}">Добавьте первую площадку и начните формировать контент-план.</p>
+</div>
+<section class="channel-grid">
+  <article class="channel-card" th:each="channel : ${creator.channels}">
+    <header><div><span class="platform-chip" th:text="${channel.platform}">Telegram</span><h3 th:text="${channel.name}">Канал</h3><p th:text="${channel.handle ?: 'Адрес не указан'}">@handle</p></div><a class="icon-button" th:href="@{__${creator.id}__/channels/__${channel.id}__/edit}" aria-label="Изменить канал"><i class="fa fa-pencil"></i></a></header>
+    <div class="channel-date"><i class="fa fa-calendar"></i>Запущен <span th:text="${#temporals.format(channel.launchDate, 'dd.MM.yyyy')}">01.01.2026</span></div>
+    <div class="publication-list">
+      <div class="publication-row" th:each="publication : ${channel.publications}">
+        <time th:text="${#temporals.format(publication.date, 'dd.MM')}">01.09</time>
+        <div><b th:text="${publication.description}">Тема</b><span class="status-chip" th:classappend="${#strings.toLowerCase(publication.status.name())}" th:text="${publication.status}">SCHEDULED</span></div>
+      </div>
+      <p class="muted" th:if="${channel.publications.isEmpty()}" th:text="#{publications.empty}">Контент-план пока пуст.</p>
+    </div>
+    <a class="card-action" th:href="@{__${creator.id}__/channels/__${channel.id}__/publications/new}"><i class="fa fa-calendar-plus-o"></i><span th:text="#{addPublication}">Запланировать публикацию</span></a>
+  </article>
+</section>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<section class="page-heading"><div><span class="eyebrow">Каталог</span><h1>Авторы</h1><p th:text="'Найдено записей: ' + ${totalItems}">Найдено записей</p></div><a class="btn btn-primary" th:href="@{/creators/new}"><i class="fa fa-plus"></i>Добавить</a></section>
+<section class="card-list">
+  <a class="person-card" th:each="creator : ${listCreators}" th:href="@{/creators/{id}(id=${creator.id})}">
+    <span class="avatar" th:text="${(#strings.isEmpty(creator.firstName) ? '' : #strings.substring(creator.firstName,0,1)) + (#strings.isEmpty(creator.lastName) ? '' : #strings.substring(creator.lastName,0,1))}">АВ</span>
+    <span class="person-main"><b th:text="${creator.firstName + ' ' + creator.lastName}">Имя</b><small th:text="${creator.alias}">Проект</small></span>
+    <span class="person-meta"><span><i class="fa fa-map-marker"></i><span th:text="${creator.city}">Город</span></span><span th:text="${creator.contact}">@contact</span></span>
+    <i class="fa fa-chevron-right"></i>
+  </a>
+</section>
+<nav class="pagination-wrap" th:if="${totalPages > 1}">
+  <a th:each="pageNumber : ${#numbers.sequence(1,totalPages)}" th:class="${pageNumber == currentPage} ? 'page-link active' : 'page-link'" th:href="@{/creators(page=${pageNumber},lastName=${creator.lastName})}" th:text="${pageNumber}">1</a>
+</nav>
+</body>
+</html>

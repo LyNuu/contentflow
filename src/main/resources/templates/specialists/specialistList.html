@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'specialists')}">
+<body>
+<section class="page-heading"><div><span class="eyebrow">Команда</span><h1>Контент-специалисты</h1><p>Монтаж, аналитика, модерация и работа с сообществами.</p></div><span class="count-pill" th:text="${totalItems} + ' специалистов'">0 специалистов</span></section>
+<section class="specialist-grid">
+  <article class="specialist-card" th:each="specialist : ${listSpecialists}">
+    <span class="avatar" th:text="${#strings.substring(specialist.firstName,0,1) + #strings.substring(specialist.lastName,0,1)}">ИС</span>
+    <h2 th:text="${specialist.firstName + ' ' + specialist.lastName}">Имя</h2>
+    <div class="tag-list"><span th:each="expertise : ${specialist.expertises}" th:text="${expertise.name}">аналитика</span><span th:if="${#lists.isEmpty(specialist.expertises)}">универсальный специалист</span></div>
+  </article>
+</section>
+<nav class="pagination-wrap" th:if="${totalPages > 1}"><a th:each="pageNumber : ${#numbers.sequence(1,totalPages)}" th:class="${pageNumber == currentPage} ? 'page-link active' : 'page-link'" th:href="@{/specialists.html(page=${pageNumber})}" th:text="${pageNumber}">1</a></nav>
+</body>
+</html>

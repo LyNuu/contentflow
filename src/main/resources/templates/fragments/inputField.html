@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<body>
+<div th:fragment="input (label, name, type)" class="field-group" th:classappend="${#fields.hasErrors(name)} ? ' has-error'">
+  <label th:for="${#ids.next(name)}" th:text="${label}">Field</label>
+  <input class="form-control" th:type="${type}" th:field="*{__${name}__}" th:errorclass="is-invalid">
+  <span class="field-error" th:if="${#fields.hasErrors(name)}" th:errors="*{__${name}__}"></span>
+</div>
+</body>
+</html>

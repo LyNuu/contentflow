@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'creators')}">
+<body>
+<section class="page-heading"><div><span class="eyebrow" th:text="${channel.platform}">Площадка</span><h1>Новая публикация</h1><p><b th:text="${channel.name}">Канал</b> · <span th:text="${creator.alias}">Автор</span></p></div></section>
+<section class="surface form-surface">
+<form th:object="${publication}" method="post">
+  <div class="form-grid">
+    <input th:replace="~{fragments/inputField :: input ('Дата выхода', 'date', 'date')}">
+    <input th:replace="~{fragments/inputField :: input ('Тема или описание', 'description', 'text')}">
+    <div class="field-group"><label for="status">Статус</label><select id="status" class="form-select" th:field="*{status}"><option th:each="value : ${T(edu.itmo.devops.contentflow.creator.Publication.Status).values()}" th:value="${value}" th:text="${value}"></option></select></div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-ghost" th:href="@{/creators/{id}(id=${creator.id})}" th:text="#{action.cancel}">Отмена</a>
+    <button class="btn btn-primary" type="submit" th:text="#{publication.addToPlan}">Добавить в план</button>
+  </div>
+</form>
+</section>
+</body>
+</html>

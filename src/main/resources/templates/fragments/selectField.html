@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<body>
+<div th:fragment="select (label, name, items)" class="field-group" th:classappend="${#fields.hasErrors(name)} ? ' has-error'">
+  <label th:for="${#ids.next(name)}" th:text="${label}">Field</label>
+  <select class="form-select" th:field="*{__${name}__}" th:errorclass="is-invalid">
+    <option value="" th:text="#{select.placeholder}">Выберите значение</option>
+    <option th:each="item : ${items}" th:value="${item}" th:text="${item}"></option>
+  </select>
+  <span class="field-error" th:if="${#fields.hasErrors(name)}" th:errors="*{__${name}__}"></span>
+</div>
+</body>
+</html>

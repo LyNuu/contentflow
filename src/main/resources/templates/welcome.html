@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'home')}">
+<body>
+<section class="hero-panel">
+  <div class="hero-copy">
+    <span class="eyebrow" th:text="#{welcome.eyebrow}">Учебная контент-платформа</span>
+    <h1><span th:text="#{welcome.hero.prefix}">От идеи до публикации -</span> <span th:text="#{welcome.hero.accent}">без магии в проде</span></h1>
+    <p th:text="#{welcome.hero.description}">Управляйте авторами, каналами и контент-планом. Приложение специально подготовлено как сквозной объект для контейнеризации, CI/CD, Ansible, Kubernetes и наблюдаемости.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" th:href="@{/creators/find}"><span class="fa fa-rocket"></span><span th:text="#{welcome.openCatalog}">Открыть каталог</span></a>
+      <a class="btn btn-ghost btn-lg" th:href="@{/specialists.html}"><span class="fa fa-users"></span><span th:text="#{welcome.team}">Команда</span></a>
+    </div>
+    <div class="interest-cloud" aria-label="Темы демонстрационного контента">
+      <span th:text="#{interest.telegram}">Telegram</span><span th:text="#{interest.shortVideo}">короткие видео</span><span th:text="#{interest.streams}">стримы</span><span th:text="#{interest.indie}">инди</span><span th:text="#{interest.cs2}">CS2</span><span th:text="#{interest.minecraft}">Minecraft</span><span th:text="#{interest.rpg}">RPG</span><span th:text="#{interest.campus}">кампус</span>
+    </div>
+  </div>
+  <div class="hero-art"><img th:src="@{/resources/images/content-hero.png}" alt="Иллюстрация цифровой контент-студии"></div>
+</section>
+<section class="feature-grid">
+  <article class="feature-card"><span class="feature-icon purple"><i class="fa fa-id-badge"></i></span><h2 th:text="#{feature.creators.title}">Авторы и команды</h2><p th:text="#{feature.creators.description}">Псевдонимы, контакты и несколько проектов в одной карточке.</p></article>
+  <article class="feature-card"><span class="feature-icon cyan"><i class="fa fa-rss"></i></span><h2 th:text="#{feature.platforms.title}">Разные площадки</h2><p th:text="#{feature.platforms.description}">Каналы, видео, стримы, игровые сообщества и подкасты.</p></article>
+  <article class="feature-card"><span class="feature-icon coral"><i class="fa fa-calendar-check-o"></i></span><h2 th:text="#{feature.plan.title}">Контент-план</h2><p th:text="#{feature.plan.description}">Черновики, запланированные и опубликованные материалы.</p></article>
+</section>
+<section class="editorial-note">
+  <div><span class="note-kicker" th:text="#{editorial.kicker}">Баланс данных</span><h2 th:text="#{editorial.title}">Не только Dota и не только мемы</h2></div>
+  <p th:text="#{editorial.description}">В демонстрационной базе смешаны игры разных жанров, студенческая жизнь, технологии, музыка и интернет-культура. Мемные записи используются точечно.</p>
+</section>
+</body>
+</html>
