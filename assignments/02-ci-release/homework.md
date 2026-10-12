@@ -22,6 +22,9 @@
 ### выполнены ли задания со звездочкой;
 нет;(
 
+### Пинг `api/version` :
+![img_1.png](img_1.png)
+![img.png](img.png)
 ## Выпущенные версии
 
 | Version | Source commit | Image tag | Image digest | Platform |
