@@ -6,18 +6,28 @@
 
 Опишите:
 
-- как запускается release workflow;
-- откуда берутся version и source commit, встроенные при сборке;
-- под какую архитектуру собран образ (`linux/amd64` или `linux/arm64`) и как платформа задана через Buildx;
-- как хранятся секреты;
-- выполнены ли задания со звездочкой.
+### как запускается release workflow;
+- `ci.yaml` — запускается на push в `master`, и гоняет тесты (`./mvnw test`);
+- `release.yaml` — запускается при публикации Gitea Release (`on: release: types: [published]`).
+
+### откуда берутся version и source commit, встроенные при сборке;
+- version = имя Git-тега релиза: `github.event.release.tag_name`;
+- source commit = commit, на который указывает тег: `github.sha`.
+
+### под какую архитектуру собран образ (`linux/amd64` или `linux/arm64`) и как платформа задана через Buildx;
+собран под `linux/amd64`. Платформа задаётся явно через Buildx: шаг `docker/setup-buildx-action`, затем `platforms: linux/amd64` в `docker/build-push-action`.
+### как хранятся секреты;
+- `REGISTRY_USER` — логин;
+- `REGISTRY_TOKEN` — персональный токен с правом `package: read/write`.
+### выполнены ли задания со звездочкой;
+нет;(
 
 ## Выпущенные версии
 
 | Version | Source commit | Image tag | Image digest | Platform |
 |---|---|---|---|---|
-| `1.0.0` |  |  |  |  |
-| `1.1.0` |  |  |  |  |
+| `1.0.0` | 154028665d89404c54fd51ed2046c05cf4558f2e | `gitmo.openintegration.inc/lshilin-org/contentflow:1.0.0` | sha256:eb2cdb1eb57c1f2759282278b618f3012e6fa1c4ae03d0c7dde2a506529caf6b | linux/amd64 |
+| `1.1.0` |  | `gitmo.openintegration.inc/lshilin-org/contentflow:1.1.0` |  | linux/amd64 |
 
 В описании соответствующего Gitea Release должны быть:
 
