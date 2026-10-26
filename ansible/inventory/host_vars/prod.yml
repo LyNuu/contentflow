@@ -1,0 +1,11 @@
+---
+app_image_repository: "gitmo.openintegration.inc/lshilin-org/contentflow"
+app_version: "1.0.0"
+compose_project_name: "contentflow-prod"
+external_port: 8082
+app_environment: "prod"
+
+spring_profiles_active: "postgres"
+db_name: "contentflow"
+db_user: "contentflow"
+db_password: "prod_local_password"

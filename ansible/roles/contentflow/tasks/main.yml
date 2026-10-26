@@ -1,0 +1,53 @@
+
+---
+- name: Create deployment directory
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/../generated/{{ inventory_hostname }}"
+    state: directory
+    mode: "0755"
+
+- name: Create Nginx configuration directory
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/../generated/{{ inventory_hostname }}/nginx"
+    state: directory
+    mode: "0755"
+
+- name: Generate Docker Compose configuration
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: "{{ playbook_dir }}/../generated/{{ inventory_hostname }}/compose.yml"
+    mode: "0600"
+
+- name: Generate Nginx configuration
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: "{{ playbook_dir }}/../generated/{{ inventory_hostname }}/nginx/default.conf"
+    mode: "0644"
+
+- name: Deploy ContentFlow with Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ playbook_dir }}/../generated/{{ inventory_hostname }}"
+    project_name: "{{ compose_project_name }}"
+    state: present
+    pull: missing
+    build: never
+    recreate: auto
+    wait: true
+    wait_timeout: 180
+
+- name: Check ContentFlow readiness through proxy
+  ansible.builtin.uri:
+    url: "http://localhost:{{ external_port }}/actuator/health/readiness"
+    method: GET
+    return_content: true
+    status_code: 200
+  register: readiness_result
+  until:
+    - readiness_result.status | default(0) == 200
+    - readiness_result.json.status | default('') == 'UP'
+  retries: 20
+  delay: 3
+
+- name: Show readiness result
+  ansible.builtin.debug:
+    msg: "{{ inventory_hostname }} readiness: {{ readiness_result.json.status }}"

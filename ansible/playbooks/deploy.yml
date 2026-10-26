@@ -1,0 +1,7 @@
+---
+- name: Deploy ContentFlow
+  hosts: contentflow_environments
+  gather_facts: false
+
+  roles:
+    - contentflow

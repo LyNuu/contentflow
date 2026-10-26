@@ -28,19 +28,19 @@ Ansible и `/api/version` обоих окружений (версия, commit и
 `stage`:
 
 ```text
-
+ansible-playbook playbooks/deploy.yml --limit stage
 ```
 
 `prod`:
 
 ```text
-
+ansible-playbook playbooks/deploy.yml --limit prod
 ```
 
 ### 2. Проверка идемпотентности
 
 ```text
-
+ansible-playbook playbooks/deploy.yml
 ```
 
 ### 3. Контрольная запись до обновления
@@ -52,6 +52,7 @@ Ansible и `/api/version` обоих окружений (версия, commit и
 ```text
 
 ```
+![img.png](img.png)
 
 ### 4. Успешное обновление `stage` до `1.1.0`
 
@@ -61,12 +62,13 @@ Ansible и `/api/version` обоих окружений (версия, commit и
 ```text
 
 ```
+![img_1.png](img_1.png)
 
 Зафиксируйте `/api/version` после обновления: версия `1.1.0`, соответствующий
 commit из образа и окружение `stage`:
 
 ```text
-
+на фото есть результат;)
 ```
 
 ### 5. Проверка сохранности данных
@@ -76,7 +78,7 @@ commit из образа и окружение `stage`:
 результат проверки той же записи:
 
 ```text
-
+на фото есть результат;)
 ```
 
 ### 6. Изоляция `prod` и повторный запуск
@@ -85,16 +87,17 @@ commit из образа и окружение `stage`:
 доступен на исходной версии `1.0.0` с исходным commit. Приведите результат
 идемпотентного повторного запуска `stage` на `1.1.0` и базовой самопроверки:
 
-```text
 
-```
+![img_2.png](img_2.png)
+
 
 ### 7. Очистка
 
 Проверки и итоговое состояние зафиксируйте до очистки. Укажите команды очистки:
 
 ```text
-
+docker compose -p contentflow-stage -f generated/stage/compose.yml down
+docker compose -p contentflow-prod -f generated/prod/compose.yml down
 ```
 
 ## Итоговое состояние
