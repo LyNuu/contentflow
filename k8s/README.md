@@ -1,8 +1,17 @@
 # k8s/
 
-Сюда помещается решение ДЗ 4 для локального Kind-кластера.
+Манифесты развёртывают ContentFlow и PostgreSQL в отдельном namespace `contentflow`.
+Порядок применения, создание секретов и демонстрация сценариев описаны в
+[отчёте по ДЗ 4](../assignments/04-kubernetes/homework.md).
 
-Студент самостоятельно создаёт Kubernetes-манифесты и вспомогательные команды/скрипты, необходимые его решению.
+| Файл | Назначение |
+|---|---|
+| `kind.yaml` | Конфигурация локального Kind с HTTP на `127.0.0.1:8084` |
+| `namespace.yaml` | Namespace приложения |
+| `configmap.yaml` | Профиль Spring, окружение и открытые параметры подключения к БД |
+| `db-secret.yaml` | Шаблон Secret для пароля PostgreSQL, который заполняется при развёртывании |
+| `postgres.yaml` | Headless Service, StatefulSet и шаблон PVC |
+| `contentflow.yaml` | Deployment, ClusterIP Service и Ingress приложения |
 
 Проверяемый контракт:
 

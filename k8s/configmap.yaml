@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: contentflow
+  namespace: contentflow
+data:
+  APP_ENVIRONMENT: kind
+  SPRING_PROFILES_ACTIVE: postgres
+  SPRING_SQL_INIT_MODE: "never"
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: contentflow
+  DB_USER: contentflow
